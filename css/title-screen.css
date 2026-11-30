@@ -1,0 +1,10 @@
+/* css/title-screen.css — PRESS START screen */
+.titlebtn{display:block;width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:10px 0;text-align:center}
+.titlebtn>span{display:block}
+.logo{font-family:var(--px);font-size:clamp(26px,9vw,40px);color:#facc15;-webkit-text-stroke:7px #2a4fb4;paint-order:stroke fill;text-shadow:4px 5px 0 #162a6a;line-height:1.1;padding-top:10px}
+.sub-logo{font-family:var(--px);font-size:14px;margin-top:12px;text-shadow:3px 3px 0 var(--ink)}
+.tbox{width:176px;height:150px;margin:22px auto 6px;background:#e0f8d0;box-shadow:var(--n4);display:flex!important;align-items:center;justify-content:center}
+#tspr{width:128px;height:128px;image-rendering:pixelated;animation:bob .9s steps(1) infinite}
+.press{font-family:var(--px);font-size:12px;margin-top:20px;text-shadow:2px 2px 0 var(--ink);animation:blink 1s steps(1) infinite}
+.mb{height:10px;background:#306230;margin-top:6px}.mb i{display:block;height:100%;background:#e0f8d0}
+.ver{font-family:var(--px);font-size:8px;text-align:right;margin-top:12px;color:var(--mu)}

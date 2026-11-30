@@ -1,0 +1,6 @@
+/* css/loader.css — the spinning Poké Ball shown while the page loads */
+#loader{position:fixed;inset:0;z-index:999;background:#6ec6f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .4s steps(4)}#loader.out{opacity:0;pointer-events:none}
+.lball{width:72px;height:72px;border-radius:50%;border:6px solid #0f380f;box-sizing:border-box;background:linear-gradient(#e53935 0 44%,#0f380f 44% 56%,#fff 56%);position:relative;animation:lspin .9s steps(8) infinite}
+.lball::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:5px solid #0f380f;box-sizing:border-box}
+.ltxt{font-family:"Press Start 2P",ui-monospace,monospace;font-size:11px;color:#fff;text-shadow:2px 2px 0 #0f380f}.ltxt::after{content:"";animation:ldots 1.2s steps(1) infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}@keyframes ldots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}

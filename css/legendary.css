@@ -1,0 +1,17 @@
+/* css/legendary.css — legendary entrance (night sky, rotating golden rays, aura, quake) and the shiny / legendary tags */
+.pic.leg{background:linear-gradient(#1b0f3a 0 58%,#3a2466 58% 100%)}
+.pic.leg::after{background:rgba(250,204,21,.28)}
+.lg{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none}
+.lg::before{content:"";position:absolute;inset:-70%;background:repeating-conic-gradient(rgba(250,204,21,.55) 0 6deg,transparent 6deg 18deg);animation:lgspin 12s steps(60) infinite}
+.pic.leg .lg{opacity:1;animation:lgin .8s steps(8) backwards}
+.pic.leg .fl{animation:bob .9s steps(1) infinite,aura 1.2s steps(4) infinite}
+.pic.quake{animation:quake .8s steps(10)}
+.dlg.leg{background:#fff4c2;color:#5a3800;box-shadow:var(--n4),inset 0 0 0 3px #facc15}
+.chip.rar{background:linear-gradient(#facc15,#f59e0b);color:#3b2200;text-shadow:none}
+.chip.shn{background:#38bdf8;color:#04283a;text-shadow:none}
+.spark.gold{background:#facc15}
+.pic img.shiny{filter:drop-shadow(0 0 8px #facc15) saturate(1.1)}
+@keyframes lgspin{to{transform:rotate(360deg)}}
+@keyframes lgin{from{opacity:0}}
+@keyframes aura{0%,100%{filter:drop-shadow(0 0 6px #facc15) drop-shadow(0 0 14px #a855f7)}50%{filter:drop-shadow(0 0 12px #fde68a) drop-shadow(0 0 26px #c084fc)}}
+@keyframes quake{0%,100%{transform:none}10%{transform:translate(-7px,3px)}20%{transform:translate(7px,-3px)}30%{transform:translate(-6px,-2px)}40%{transform:translate(6px,3px)}50%{transform:translate(-4px,2px)}60%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}}

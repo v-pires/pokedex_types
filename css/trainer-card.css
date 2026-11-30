@@ -1,0 +1,8 @@
+/* css/trainer-card.css — trainer card and badges */
+.tcard{position:relative;background:#e8f0d8;color:#0f380f;padding:44px 14px 14px;margin:14px 3px 0;box-shadow:var(--n4)}
+.tcard::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:#e53935}
+.tch{position:absolute;left:12px;right:12px;top:9px;display:flex;justify-content:space-between;font-family:var(--px);font-size:10px;color:#fff;text-shadow:2px 2px 0 #0f380f}
+.tcn{width:100%;box-sizing:border-box;font-family:var(--px);font-size:15px;color:#0f380f;background:#fff;border:0;padding:8px;box-shadow:var(--n2);text-transform:uppercase}
+.tcg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px;font-size:21px;line-height:1}.tcg b{display:block;font-family:var(--px);font-size:8px;margin-bottom:4px;color:#306230}
+.bdg{display:flex;gap:8px;flex-wrap:wrap}.bdg i{width:34px;height:34px;background:#c8c8c0;box-shadow:var(--n2);display:flex;align-items:center;justify-content:center;font:normal 8px var(--px);color:#fff}.bdg i.on{background:var(--c)}
+.tcard .sh{color:#306230}

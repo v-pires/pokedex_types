@@ -1,0 +1,6 @@
+tests/screenshots/
+scripts/.cache/
+node_modules/
+dist/
+__pycache__/
+*.tmp

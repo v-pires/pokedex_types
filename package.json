@@ -1,0 +1,17 @@
+{
+  "name": "pokemon-type-quiz",
+  "version": "1.4.0",
+  "description": "Pokémon Type Quiz: a retro Pokédex-style quiz with mini-games",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/smoke.test.js",
+    "test:browser": "python3 tests/browser-check.py",
+    "validate": "python3 scripts/validate-assets.py && python3 scripts/check-references.py && python3 scripts/check-css.py",
+    "bundle": "python3 scripts/bundle-single-file.py",
+    "build:data": "python3 scripts/build-data.py && python3 scripts/build-sfx.py",
+    "fetch:assets": "python3 scripts/fetch-assets.py"
+  },
+  "devDependencies": { "jsdom": "^31.0.0" }
+}

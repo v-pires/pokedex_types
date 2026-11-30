@@ -1,0 +1,51 @@
+/* css/base.css — colour variables + themes, page/background, keyframes, buttons, cards */
+:root{--b0:url("../assets/balls/poke-ball.png");--b1:url("../assets/balls/great-ball.png");--b2:url("../assets/balls/ultra-ball.png");--b3:url("../assets/balls/master-ball.png")}   /* Poké Ball sprites (cursor, memory cards) */
+
+:root{--sky1:#6ec6f5;--sky2:#d6f1ff;--g1:#78c850;--g2:#4a9a3a;--card:#e0f8d0;--soft:#c0e8a0;--ink:#0f380f;--tx:#0f380f;--mu:#306230;--ac:#e53935;--on:#fff;--bg:#6ec6f5;--px:"Press Start 2P",ui-monospace,"Courier New",monospace;--ui:"VT323",ui-monospace,"Courier New",monospace;
+--n4:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);--n3:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);--n2:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink);--hl:inset 0 4px 0 0 rgba(255,255,255,.35),inset 0 -4px 0 0 rgba(0,0,0,.28);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--sky1:#0a1230;--sky2:#1d3470;--g1:#1f5a2a;--g2:#143d1c;--card:#1c3a22;--soft:#26502e;--ink:#8bac0f;--tx:#e0f8d0;--mu:#a8d090;--bg:#0a1230;color-scheme:dark}}
+:root[data-theme=dark]{--sky1:#0a1230;--sky2:#1d3470;--g1:#1f5a2a;--g2:#143d1c;--card:#1c3a22;--soft:#26502e;--ink:#8bac0f;--tx:#e0f8d0;--mu:#a8d090;--bg:#0a1230;color-scheme:dark}
+:root[data-theme=light]{--sky1:#9fd0ff;--sky2:#fff3c4;--g1:#98d870;--g2:#6ab850;--card:#f8fbff;--soft:#dbe8f8;--ink:#1a2b4a;--tx:#1a2b4a;--mu:#4a5f86;--ac:#3b82f6;--bg:#9fd0ff}
+:root[data-theme=dex]{--sky1:#9a0c25;--sky2:#d8183a;--g1:#5a0814;--g2:#3a050d;--card:#f4f1ec;--soft:#e8e4dc;--ink:#2a0a10;--tx:#2a0a10;--mu:#6b3a44;--ac:#2d6fd0;--bg:#c8102e}
+:root[data-theme=gb]{--sky1:#9bbc0f;--sky2:#8bac0f;--g1:#306230;--g2:#0f380f;--card:#8bac0f;--soft:#9bbc0f;--ink:#0f380f;--tx:#0f380f;--mu:#306230;--ac:#0f380f;--on:#9bbc0f;--bg:#9bbc0f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:21px/1.3 var(--ui)}
+main{max-width:620px;margin:0 auto;padding:18px 16px 120px;position:relative}
+.hide{display:none!important}.mu{color:var(--mu)}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:4px dashed #facc15;outline-offset:3px}
+#wall{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+#wall::before,#wall::after{content:"";position:absolute;width:96px;height:40px;background:#fff;opacity:.92;clip-path:polygon(16px 0,64px 0,64px 8px,80px 8px,80px 16px,96px 16px,96px 40px,0 40px,0 16px,16px 16px);animation:cloud 70s linear infinite}
+#wall::before{top:12%;left:-120px}#wall::after{top:28%;left:-120px;animation-duration:100s;animation-delay:-40s;scale:1.5}
+#wall img{position:absolute;bottom:calc(max(13vh,70px) - 12px);width:64px;height:64px;image-rendering:pixelated;scale:var(--f,1) 1;animation:hop 1.4s steps(1) infinite}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:max(13vh,70px);background:repeating-linear-gradient(90deg,var(--g2) 0 8px,transparent 8px 16px) 0 0/100% 8px no-repeat,var(--g1);border-top:8px solid var(--g1);box-shadow:inset 0 8px 0 var(--g2);z-index:-1}
+@keyframes cloud{to{left:110%}}@keyframes hop{50%{translate:0 -6px}}@keyframes blink{50%{opacity:0}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+@keyframes cheer{0%,100%{transform:none}40%{transform:translateY(-14px)}70%{transform:translateY(-6px)}}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes wiggle{0%,100%{transform:none}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(720deg)}}
+@keyframes pulse{50%{outline-color:#facc15}}
+@keyframes badge{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes bubble{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+@keyframes spark{to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(180deg)}}
+@keyframes fall{to{transform:translateY(440px) rotate(180deg);opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:10px;color:#fff;text-shadow:2px 2px 0 var(--ink);text-transform:uppercase}
+.dot{width:22px;height:22px;border-radius:50%;background:linear-gradient(var(--ac) 46%,var(--ink) 46% 54%,#fff 54%);box-shadow:var(--n2)}
+.nav{margin-left:auto;display:flex;gap:10px}
+.btn,.nb,.exit,.th{font-family:var(--px);text-transform:uppercase;cursor:pointer;border:0;color:var(--tx);background:var(--card);box-shadow:var(--n3),var(--hl)}
+.nb{font-size:8px;padding:9px 8px}
+.btn{font-size:11px;line-height:1.4;color:var(--on);background:var(--ac);padding:14px 16px;margin-bottom:8px;box-shadow:var(--n4),var(--hl),0 8px 0 0 var(--ink)}
+.btn.alt{background:var(--soft);color:var(--tx)}
+.btn:active:not(:disabled),.nb:active{transform:translateY(4px);box-shadow:var(--n4),var(--hl)}
+.btn:disabled{opacity:.45;filter:grayscale(.7)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.card{position:relative;background:var(--card);color:var(--tx);padding:18px;margin-top:14px;box-shadow:var(--n4),8px 12px 0 0 rgba(0,0,0,.28);animation:fade .3s steps(3)}
+.card::before{content:"";position:absolute;inset:5px;border:2px solid var(--mu);opacity:.45;pointer-events:none}
+.sh{font-family:var(--px);font-size:9px;color:var(--mu);margin:16px 0 8px;text-transform:uppercase}.sh:first-child{margin-top:0}
+@media(max-width:420px){.brand{font-size:8px}}

@@ -1,0 +1,3 @@
+/* css/accessibility.css — animations-off setting and prefers-reduced-motion (must load last) */
+.noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

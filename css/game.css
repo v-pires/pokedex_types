@@ -1,0 +1,62 @@
+/* css/game.css — the quiz screen: HUD, picture frame, type grid, options, Poké Ball reveal, per-game looks, dialogue box */
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:20px}
+.exit{font-size:8px;padding:8px}
+.mbadge{background:var(--mc,var(--ac));color:#fff;padding:5px 8px;font-family:var(--px);font-size:8px;text-transform:uppercase;text-shadow:1px 1px 0 var(--ink)}
+.bar{height:16px;background:var(--soft);box-shadow:var(--n3);margin:10px 3px 16px}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ac) 0 10px,transparent 10px 12px);transition:width .4s steps(6)}
+.pic{position:relative;height:210px;margin:4px 3px 10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(#cdeeff 0 58%,#a8e080 58% 100%);box-shadow:var(--n4)}
+.pic::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(15,56,15,.09) 0 2px,transparent 2px 4px);pointer-events:none;z-index:2}
+.pic::after{content:"";position:absolute;left:50%;bottom:28px;width:150px;height:20px;margin-left:-75px;border-radius:50%;background:rgba(15,56,15,.3)}
+.fl{position:relative;z-index:1;width:150px;height:150px;animation:bob .9s steps(1) infinite}
+.pic img{width:150px;height:150px;object-fit:contain;display:block}.pic img.rv{transition:filter .5s steps(5)}
+.pic img.px{image-rendering:pixelated;width:128px;height:128px;margin:11px auto}
+.pic img.hid{opacity:0}.pic img.sil{filter:brightness(0) drop-shadow(5px 5px 0 #2f6fb0)}
+.pic img.in{animation:pop .5s steps(5)}.pic img.cheer{animation:cheer .6s steps(6)}.pic img.shake{animation:shake .45s steps(8)}.pic img.wiggle{animation:wiggle .4s steps(4)}.pic img.spin{animation:spin .9s steps(12)}
+.dex{font-family:var(--px);font-size:9px;text-align:center;color:var(--mu);margin-top:12px}
+.name{font-family:var(--px);font-size:clamp(12px,4.4vw,19px);text-align:center;text-transform:uppercase;min-height:26px;margin:8px 0 16px;text-shadow:3px 3px 0 rgba(0,0,0,.16)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;padding:4px}
+.t{position:relative;font-family:var(--px);font-size:9px;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.4);border:0;padding:13px 2px;cursor:pointer;box-shadow:var(--n3),var(--hl);animation:up .3s steps(3) backwards;animation-delay:calc(var(--i)*20ms)}
+.t:hover{filter:brightness(1.1)}
+.t.sel{outline:4px solid var(--ink);outline-offset:2px;translate:0 2px}
+.t.sel::before{content:"▶";position:absolute;left:4px;top:50%;margin-top:-6px;font-size:8px;animation:blink .6s steps(1) infinite}
+.t.ans{outline:4px solid var(--ink);outline-offset:3px;animation:pulse .8s steps(2) infinite;z-index:1}
+.t.bad{opacity:.4;filter:grayscale(.8)}
+.t.ans::after,.t.bad::after,.o.ans::after,.o.bad::after{position:absolute;top:-10px;right:-8px;width:20px;height:20px;color:#fff;font-size:12px;line-height:20px;text-shadow:none;box-shadow:var(--n2);animation:badge .3s steps(3) both}
+.t.ans::after,.o.ans::after{content:"✓";background:#22a55a}.t.bad::after,.o.bad::after{content:"✕";background:#d92d20}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px}
+.o{position:relative;font-family:var(--px);font-size:10px;text-transform:uppercase;text-shadow:none;background:var(--card);color:var(--tx);border:0;padding:15px 6px;box-shadow:var(--n3),var(--hl);cursor:pointer;animation:up .3s steps(3) backwards}
+.o:hover:not(:disabled)::before{content:"▶";position:absolute;left:5px;top:50%;margin-top:-6px;font-size:8px;animation:blink .6s steps(1) infinite}
+.o:disabled{cursor:default}.o.ans{background:#9be37c}.o.bad{background:#f4a6a0}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;font-family:var(--px);font-size:8px;text-transform:uppercase;color:#fff;padding:6px 8px;text-shadow:2px 2px 0 rgba(0,0,0,.4);box-shadow:var(--n2),var(--hl);animation:up .3s steps(3) both}
+.ball{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;opacity:0;pointer-events:none;z-index:3}
+.ball i{position:absolute;left:0;width:100%;display:block;box-sizing:border-box}
+.ball .bt{top:0;height:50%;background:#e53935;border:5px solid #0f380f;border-bottom:0;border-radius:104px 104px 0 0;transform-origin:0 100%}
+.ball .bb{bottom:0;height:50%;background:#fff;border:5px solid #0f380f;border-top:0;border-radius:0 0 104px 104px}
+.ball .bd{top:calc(50% - 4px);height:8px;background:#0f380f}
+.ball .bc{top:calc(50% - 14px);left:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid #0f380f;z-index:2}
+.ball.show{animation:wob .9s steps(12) forwards}.ball.open{opacity:1;z-index:0;animation:bout .5s steps(5) .1s forwards}.ball.open .bt{animation:lid .5s steps(5) forwards}
+.flash{position:absolute;inset:-20px;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.7) 30%,transparent 65%);opacity:0;pointer-events:none;z-index:4}.flash.go{animation:flash .6s steps(6)}
+@keyframes wob{0%{opacity:0;transform:translateY(-40px)}18%{opacity:1;transform:none}35%{transform:rotate(-20deg)}55%{transform:rotate(18deg)}75%{transform:rotate(-10deg)}100%{opacity:1;transform:none}}
+@keyframes lid{to{transform:rotate(-75deg) translateY(-6px)}}@keyframes bout{to{opacity:0;transform:scale(1.25)}}@keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.say{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--card);color:var(--tx);padding:6px 10px;font-size:20px;white-space:nowrap;opacity:0;pointer-events:none;z-index:5;box-shadow:var(--n2)}.say.on{animation:bubble 2.2s steps(11) forwards}
+.spark{position:absolute;left:50%;top:50%;font-size:16px;pointer-events:none;z-index:6;animation:spark .9s steps(8) forwards}.spark.px{width:8px;height:8px;font-size:0}
+.conf{position:absolute;top:-8px;width:8px;height:8px;pointer-events:none;animation:fall 1.8s steps(12) both;z-index:5}
+body[data-mode=s] #game{background:repeating-conic-gradient(from 0deg at 50% 25%,#e8403a 0 5deg,#f2693a 5deg 10deg);color:#fff;text-shadow:2px 2px 0 var(--ink)}
+body[data-mode=s] #game .mu,body[data-mode=s] .dex{color:#ffe9d0}
+body[data-mode=s] .pic{background:repeating-conic-gradient(from 0deg at 50% 50%,#2fa4e8 0 6deg,#e6f7ff 6deg 12deg)}body[data-mode=s] .pic::after{display:none}
+body[data-mode=s] .name{color:#facc15;font-size:clamp(10px,3.5vw,14px);-webkit-text-stroke:5px #2a4fb4;paint-order:stroke fill;text-shadow:3px 3px 0 #162a6a}
+body[data-mode=c] #game{--card:#9bbc0f;--soft:#8bac0f;--tx:#0f380f;--mu:#306230;--ac:#0f380f;--on:#9bbc0f;background:#9bbc0f}
+body[data-mode=c] .pic{background:linear-gradient(#e0f8d0 0 58%,#8bac0f 58% 100%)}
+body[data-mode=c] .bar i{background:repeating-linear-gradient(90deg,#0f380f 0 10px,transparent 10px 12px)}
+body[data-mode=t]{--mc:#e53935}body[data-mode=s]{--mc:#3b82f6}body[data-mode=c]{--mc:#306230}body[data-mode=v]{--mc:#8e24aa}
+body[data-mode=cry]{--mc:#f08030}body[data-mode=evo]{--mc:#78c850}
+body[data-mode=cry] .pic{background:repeating-linear-gradient(90deg,#f08030 0 14px,#f8a860 14px 28px)}body[data-mode=cry] .pic::after{display:none}
+body[data-mode=evo] .pic{background:linear-gradient(#d8f4c8 0 58%,#78c850 58%)}
+#game.sv{box-shadow:0 -4px 0 0 #e53935,0 4px 0 0 #e53935,-4px 0 0 0 #e53935,4px 0 0 0 #e53935,8px 12px 0 0 rgba(0,0,0,.28)}
+.dlg{min-height:70px;margin:14px 3px 8px;padding:10px 14px;background:#fff;color:#0f380f;font-size:23px;line-height:1.15;text-shadow:none;box-shadow:var(--n4),inset 0 0 0 3px #d8d8d0;position:relative;cursor:pointer}
+.dlg::after{content:"▼";position:absolute;right:10px;bottom:6px;font-size:12px;opacity:0}.dlg.done:not(:empty)::after{opacity:1;animation:blink .8s steps(1) infinite}
+.chips{margin:10px 0 4px}
+.qm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--px);font-size:54px;color:#fff;text-shadow:4px 4px 0 var(--ink);z-index:1;pointer-events:none;animation:bob .9s steps(1) infinite}
+.o{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.o img{width:64px;height:64px;object-fit:contain}.o img.px{image-rendering:pixelated}

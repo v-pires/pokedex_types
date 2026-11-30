@@ -1,0 +1,6 @@
+/* css/pokedle.css — Pokédle board */
+.dli{display:flex;gap:10px;margin:14px 0 6px}.dli input{flex:1;min-width:0;font-family:var(--ui);font-size:22px;padding:8px 10px;border:0;background:#fff;color:#0f380f;box-shadow:var(--n3)}.dli .btn{margin:0}
+.dgs{display:grid;grid-template-columns:44px repeat(6,1fr);gap:4px;margin-top:12px;font-size:17px;text-align:center;line-height:1}
+.dgs>*{min-height:38px;display:flex;align-items:center;justify-content:center}.dgs .h{font-family:var(--px);font-size:7px;min-height:0;color:var(--mu)}
+.dgs img{width:40px;height:40px;object-fit:contain}
+.dgs .ok,.dgs .mid,.dgs .no{color:#fff;box-shadow:var(--n2);animation:pop .4s steps(4) backwards}.dgs .ok{background:#22a55a}.dgs .mid{background:#e0a800}.dgs .no{background:#d92d20}

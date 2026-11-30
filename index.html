@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pokémon Type Quiz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<!-- styles: order matters (later files may override earlier ones) -->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/loader.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/title-screen.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/legendary.css">
+<link rel="stylesheet" href="css/results.css">
+<link rel="stylesheet" href="css/pokedex-view.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/transitions.css">
+<link rel="stylesheet" href="css/pokedle.css">
+<link rel="stylesheet" href="css/memory.css">
+<link rel="stylesheet" href="css/trainer-card.css">
+<link rel="stylesheet" href="css/pokedex-menu.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/accessibility.css">
+</head>
+<body>
+<noscript>This game needs JavaScript.</noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="gb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0.059 0.188 0.545 0.608"/><feFuncG type="discrete" tableValues="0.22 0.384 0.675 0.737"/><feFuncB type="discrete" tableValues="0.059 0.188 0.059 0.059"/></feComponentTransfer></filter></svg>
+<div id="loader"><div class="lball"></div><div class="ltxt">LOADING</div></div>
+<div id="boot" class="hide"><div class="blogo">POKÉ<br>QUIZ</div><div class="bsub">1025 POKÉMON · 7 GAMES</div></div>
+<div id="wall"></div><div id="wipe"></div>
+<main>
+<div class="brand"><span class="dot"></span>Type Quiz<span class="nav"><button id="tcb" class="nb">Card</button><button id="dexb" class="nb">Dex</button><button id="gear" class="nb" aria-label="Settings">⚙</button></span></div>
+<div id="start">
+<button id="title" class="titlebtn" aria-label="Press start"><span class="logo">POKÉMON</span><span class="sub-logo">TYPE QUIZ</span><span class="tbox"><img id="tspr" alt=""></span><span class="press">▶ PRESS START ◀</span></button>
+<div id="menu" class="pdev hide">
+<div class="half L">
+<div class="top"><i class="plens"></i><i class="led r"></i><i class="led y"></i><i class="led g"></i><span class="fill"></span><button class="pill r" id="pmono">Mono</button><button class="pill b" id="pcol">Color</button></div>
+<div class="bezel"><div class="scr" id="scr" aria-hidden="true"></div><i class="rb"></i><span class="vent"></span></div>
+<div class="lcd" id="lcd" aria-live="polite"></div>
+<div class="pad"><button class="abtn" id="pa" aria-label="Start the selected game (A)">A</button><div class="dpad"><button data-d="u" aria-label="Previous game">▲</button><button data-d="l" aria-label="Previous option">◀</button><i></i><button data-d="r" aria-label="Next option">▶</button><button data-d="d" aria-label="Next game">▼</button></div></div>
+</div>
+<div class="hinge"></div>
+<div class="half R">
+<div class="ginfo"><div class="gtags" id="gtags"></div><div id="gbars"></div></div>
+<div class="gopts" id="gopts"></div>
+<div class="glist" id="glist"></div>
+<div class="rfoot"><div class="mb"><i id="mbar"></i></div><span id="minfo"></span><div class="rbtns"><button class="gbtn" id="pcard">Card</button><button class="gbtn" id="pdex">Dex</button><button class="gled" id="pset" aria-label="Settings">⚙</button></div><div class="ver">VERSION 1.2 · ↑↓ game · ←→ option · A start</div></div>
+</div>
+</div>
+</div>
+<div id="game" class="card hide">
+<div class="meta"><button class="exit" id="exit">← Menu</button><span class="mbadge" id="mb"></span><span id="count"></span><span id="run"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="pic" id="pic"><div class="lg"></div><div class="fl"><img id="img" alt=""></div><div class="qm" id="qm">♪</div><div class="ball" id="ball"><i class="bt"></i><i class="bb"></i><i class="bd"></i><i class="bc"></i></div><div class="flash" id="flash"></div><div class="say" id="bub"></div></div>
+<div class="dex" id="pd"></div><div class="name" id="pn"></div>
+<div class="grid" id="grid"></div><div class="opts hide" id="opts"></div>
+<div class="dlg" id="dlg" aria-live="polite"></div><div class="chips" id="chips"></div>
+<div class="row" style="justify-content:center"><button class="btn hide" id="cryb">▶ Play cry</button><button class="btn" id="go" disabled>Confirm</button></div>
+</div>
+<div id="end" class="card hide">
+<div class="sh">Trainer results</div><div class="title" id="ttl"></div>
+<div class="big" id="sc"></div><p class="mu" id="sub" style="text-align:center;margin:4px 0 12px"></p>
+<div class="xp"><span>EXP</span><div class="xpb"><i id="xpf"></i></div></div>
+<div class="stats" id="stats"></div>
+<div class="sh">Medals</div><div class="medals" id="medals"></div>
+<div id="tysh"><div class="sh">Accuracy by type</div><div id="tys"></div></div>
+<div id="cmph" class="hide"><div class="sh">Other players</div></div><div class="cmp" id="cmp"></div><div class="lb" id="lb"></div><p class="mu" id="note" style="text-align:center"></p>
+<div class="row" style="justify-content:center"><button class="btn" id="again">Play again</button><button class="btn alt" id="menu2">Menu</button><button class="btn alt" id="dex2">Pokédex</button></div>
+</div>
+<div id="dle" class="card hide">
+<div class="meta"><button class="exit" id="dlx">← Menu</button><b>Pokédle</b><span id="dlc"></span></div>
+<p class="mu" style="margin:8px 0 0;line-height:1.1">Guess today’s mystery Pokémon in 8 tries. 🟩 match · 🟨 other type slot · 🟥 no · ▲ target is higher.</p>
+<div class="dli" id="dlin"><input id="dli" list="dln" placeholder="Pokémon name…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pokémon name"><datalist id="dln"></datalist><button class="btn" id="dgb">Guess</button></div>
+<div class="dgs" id="dleb"></div>
+<div id="dlf" class="hide" style="text-align:center"><img id="dlimg" alt="" width="120" height="120"><div class="dlg" id="dlm"></div><div class="row" style="justify-content:center"><button class="btn" id="dls">Share</button></div></div>
+</div>
+<div id="mem" class="card hide"><div class="meta"><button class="exit" id="memx">← Menu</button><b>Memory match</b><span id="memi"></span></div><div class="mgrid" id="memg"></div></div>
+<div id="dex" class="card hide">
+<div class="meta"><button class="exit" id="dback">← Menu</button><b>Personal Pokédex</b><span id="dprog"></span></div>
+<div class="dev"><div class="dl"><i class="lens"></i><div class="dscr"><div class="dimg"><img id="dimg" alt=""></div><div class="dlab" id="dlab"></div></div></div>
+<div class="dpn"><div class="dty" id="dty"></div><div id="dst"></div></div></div>
+<div class="dfil" id="dfil"></div><div class="dgrid" id="dgrid"></div></div>
+<div id="tc" class="card hide"><div class="meta"><button class="exit" id="tcx">← Menu</button><b>Trainer card</b><span></span></div>
+<div class="tcard"><div class="tch"><span>TRAINER CARD</span><span id="tcid"></span></div><input id="tcn" class="tcn" maxlength="10" aria-label="Trainer name" spellcheck="false">
+<div class="tcg" id="tcg"></div><div class="sh" style="margin-top:16px">Badges</div><div class="bdg" id="bdg"></div></div>
+<div class="row" style="justify-content:center"><button class="btn" id="tcs">Share</button></div></div>
+</main>
+<div id="set" class="ov hide"><div class="sp"><h2>Settings</h2>
+<label class="sw"><span>Sound effects</span><input type="checkbox" id="sSnd"></label>
+<label class="sw"><span>Animations</span><input type="checkbox" id="sAnim"></label>
+<div class="mu" style="margin-top:14px">Theme</div><div class="ths" id="ths"></div>
+<div class="mu" style="margin-top:14px">Pokédex screen</div><div class="ths" id="scrs"></div>
+<div class="row"><button class="btn" id="sClose">Done</button></div></div></div>
+<div id="toast"></div>
+
+<!-- data (generated by scripts/build-data.py and scripts/build-sfx.py) -->
+<script src="data/pokemon.js"></script>
+<script src="data/sfx.js"></script>
+<!-- code: order matters, main.js must be last -->
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/leaderboard.js"></script>
+<script src="js/results.js"></script>
+<script src="js/pokedle.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/pokedex.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

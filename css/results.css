@@ -1,0 +1,16 @@
+/* css/results.css — results screen and leaderboard rows */
+.big{font-family:var(--px);font-size:46px;text-align:center;color:var(--ac);text-shadow:4px 4px 0 var(--ink);margin:12px 0 4px}
+.title{font-family:var(--px);font-size:13px;text-align:center;margin:10px 0 14px}
+.xp{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:9px}.xpb{flex:1;height:16px;background:var(--soft);box-shadow:var(--n3)}
+.xpb i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#22a55a 0 8px,#8de06a 8px 10px);transition:width 1.2s steps(14)}
+.stats,.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.cmp{grid-template-columns:repeat(3,1fr)}
+.stats>div,.cmp>div{background:var(--soft);padding:8px 4px;box-shadow:var(--n3);text-align:center;font-size:19px;line-height:1.1;animation:up .3s steps(3) both}
+.stats b,.cmp b{display:block;font-family:var(--px);font-size:12px;margin-bottom:6px;color:var(--tx)}
+.medals{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.medal{background:var(--soft);padding:6px 10px;box-shadow:var(--n2)}
+.tr{display:flex;align-items:center;gap:8px;margin:7px 0}.tr .chip{width:88px;text-align:center;padding:6px 2px;font-size:7px}.tr b{width:46px;font-family:var(--px);font-size:9px;text-align:right}
+.lb{margin-top:6px;background:var(--soft);padding:8px;box-shadow:var(--n3)}.lb:empty{display:none}
+.lr{display:flex;align-items:center;gap:8px;padding:6px 8px;animation:up .3s steps(3) both}.lr.me{background:var(--card);outline:3px solid var(--ink)}
+.rk{width:36px;font-family:var(--px);font-size:11px;text-align:center}.nm{width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbar{flex:1;height:12px;background:var(--card);box-shadow:var(--n2);overflow:hidden}.lbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ac) 0 8px,#facc15 8px 10px);transform-origin:left;animation:grow 1s steps(12) .2s both}
+.lr b{width:46px;text-align:right;font-family:var(--px);font-size:9px}.lsep{text-align:center;color:var(--mu)}
+@media(max-width:420px){.nm{width:78px}}
